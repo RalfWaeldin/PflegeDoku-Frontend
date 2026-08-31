@@ -1,16 +1,26 @@
+// Login.jsx
 import { useState } from "react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 export default function Login() {
   const { login } = useAuth();
   const [mitarbeiterId, setMitarbeiterId] = useState("");
   const [passwort, setPasswort] = useState("");
   const [error, setError] = useState("");
+  const [sessionExpiredMsg, setSessionExpiredMsg] = useState(() => {
+    const isExpired = sessionStorage.getItem("session_expired");
+    if (isExpired) {
+      sessionStorage.removeItem("session_expired");
+      return "Zeitüberschreitung! Bitte loggen Sie sich erneut ein.";
+    }
+    return "";
+  });
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSessionExpiredMsg("");
     setSubmitting(true);
 
     try {
@@ -34,6 +44,14 @@ export default function Login() {
           </p>
         </div>
 
+        {/* Hinweis bei automatischer Session-Zeitüberschreitung */}
+        {sessionExpiredMsg && (
+          <div className="mb-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs font-medium text-amber-800 flex items-center gap-2">
+            <span>⚠️</span> {sessionExpiredMsg}
+          </div>
+        )}
+
+        {/* Standard-Fehler bei falschen Logindaten */}
         {error && (
           <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-600">
             {error}

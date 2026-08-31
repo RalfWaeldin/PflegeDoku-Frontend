@@ -1,7 +1,7 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 import { fetchWithAuth } from "../api/client";
 
-const AuthContext = createContext(null);
+export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -26,22 +26,63 @@ export function AuthProvider({ children }) {
     checkSession();
   }, []);
 
+  useEffect(() => {
+    // Wenn kein User eingeloggt ist, brauche wir keinen Timer
+    if (!user) return;
+
+    // Timeout-Dauer (z. B. 15 Minuten)
+    const TIMEOUT_MS = 15 * 60 * 1000;
+    let timeoutId;
+
+    const handleLogout = () => {
+      console.log("handleEffect Logout");
+      sessionStorage.setItem("session_expired", "true");
+      localStorage.removeItem("jwt_token");
+      window.location.reload();
+    };
+
+    // Timer zurücksetzen bei Aktivität
+    const resetTimer = () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(handleLogout, TIMEOUT_MS);
+      console.log("handleEffect Reset");
+    };
+
+    // Events definieren, die als "Aktivität" gelten
+    const events = ["mousemove", "keydown", "click", "scroll", "touchstart"];
+
+    // Event Listener registrieren & ersten Timer starten
+    events.forEach((event) => window.addEventListener(event, resetTimer));
+    resetTimer();
+
+    // Cleanup beim Unmount oder Logout
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      events.forEach((event) => window.removeEventListener(event, resetTimer));
+      console.log("handleEffect CleanUp");
+    };
+  }, [user]);
+
   const login = async (mitarbeiterId, passwort) => {
     const data = await fetchWithAuth("/auth/login", {
       method: "POST",
       body: JSON.stringify({ mitarbeiterId, passwort }),
     });
 
+    console.log("Login Response Data:", data); // <-- HIER PRÜFEN
+
     if (data.token) {
       localStorage.setItem("jwt_token", data.token);
       setUser(data);
+    } else {
+      console.warn("Kein 'token'-Feld in der Response gefunden!", data);
     }
   };
 
   const logout = async () => {
     try {
       await fetchWithAuth("/auth/logout", { method: "POST" });
-    } catch (e) {
+    } catch {
       // Ignorieren falls Backend stateless ist
     }
     localStorage.removeItem("jwt_token");
@@ -55,4 +96,4 @@ export function AuthProvider({ children }) {
   );
 }
 
-export const useAuth = () => useContext(AuthContext);
+//export const useAuth = () => useContext(AuthContext);

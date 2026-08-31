@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 import Login from "./components/Login";
 import Header from "./components/Header";
 import DiktatInput from "./components/DiktatInput";
@@ -25,8 +25,16 @@ export default function App() {
     <div className="min-h-screen bg-slate-100 p-6 font-sans">
       <div className="max-w-4xl mx-auto space-y-6">
         <Header />
-        <DiktatInput onAnalysisComplete={(data) => setAnalysisResult(data)} />
-        {analysisResult && <ResultView data={analysisResult} />}
+
+        {/* Entweder ResultView ODER DiktatInput anzeigen */}
+        {analysisResult ? (
+          <ResultView
+            data={analysisResult}
+            onReset={() => setAnalysisResult(null)}
+          />
+        ) : (
+          <DiktatInput onAnalysisComplete={(data) => setAnalysisResult(data)} />
+        )}
       </div>
     </div>
   );

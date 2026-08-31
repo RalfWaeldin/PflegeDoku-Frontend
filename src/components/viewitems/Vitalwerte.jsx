@@ -4,7 +4,7 @@ export default function VitalWerte({ werte }) {
   //if (!info) return null;
   const blutdruck =
     werte.blutdruck && werte.blutdruck.diastolisch && werte.blutdruck.systolisch
-      ? werte.blutdruck.diastolisch + "/" + werte.blutdruck.systolisch
+      ? werte.blutdruck.systolisch + "/" + werte.blutdruck.diastolisch
       : "unknown";
   const blutdrucksuffix = null;
   const puls = werte.pulsBpm ? werte.pulsBpm : "unknown";
