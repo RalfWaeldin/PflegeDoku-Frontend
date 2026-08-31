@@ -44,7 +44,8 @@ pflegedoku-frontend/
 
 ---
 
-##⚙️ Setup & Installation
+## ⚙️ Setup & Installation
+
 Prerequisites
 
     Node.js: >= 18.x
@@ -64,11 +65,11 @@ Prerequisites
    Create a .env file in the root directory of the frontend project:
    Code-Snippet
 
-   # Frontend Dev-Server Port
+   ### Frontend Dev-Server Port
 
    VITE_PORT=5173
 
-   # Spring Boot Backend URL
+   ### Spring Boot Backend URL
 
    VITE_BACKEND_URL=http://localhost:3000
 
