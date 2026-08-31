@@ -39,7 +39,10 @@ pflegedoku-frontend/
 ├── index.html                    # HTML5 entry template
 ├── package.json                  # Dependencies and scripts
 └── vite.config.js                # Vite & Tailwind configuration
+
 ```
+
+---
 
 ##⚙️ Setup & Installation
 Prerequisites
@@ -53,40 +56,43 @@ Prerequisites
 1. Clone Repository & Install Dependencies
    Bash
 
-cd pflegedoku-frontend
-npm install
+   cd pflegedoku-frontend
+   npm install
 
 2. Configure Environment Variables
 
-Create a .env file in the root directory of the frontend project:
-Code-Snippet
+   Create a .env file in the root directory of the frontend project:
+   Code-Snippet
 
-# Frontend Dev-Server Port
+   # Frontend Dev-Server Port
 
-VITE_PORT=5173
+   VITE_PORT=5173
 
-# Spring Boot Backend URL
+   # Spring Boot Backend URL
 
-VITE_BACKEND_URL=http://localhost:3000
+   VITE_BACKEND_URL=http://localhost:3000
+
+---
 
 ## 🚀 Development & Build
 
-Start Development Server
-Bash
+Start Development Server Bash
 
-npm run dev
+    npm run dev
 
 The application will be accessible at http://localhost:5173 (or the custom port defined in .env). Vite automatically reloads configuration upon .env file modifications.
-Production Build
-Bash
 
-npm run build
+Production Build Bash
+
+    npm run build
 
 The optimized production bundle will be generated in the dist/ directory.
-Preview Production Build
-Bash
 
-npm run preview
+Preview Production Build Bash
+
+    npm run preview
+
+---
 
 ## 🔐 Authentication & Session Handling
 
@@ -96,26 +102,33 @@ npm run preview
 
     Request Interceptor: The API client (src/api/client.js) automatically appends the Authorization: Bearer <token> header to all outgoing requests.
 
+---
+
 ## 🛰 API Integration (src/api/client.js)
 
 The frontend communicates directly with the Spring Boot backend using the address configured in VITE_BACKEND_URL:
+
 JavaScript
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
 
-export async function fetchWithAuth(endpoint, options = {}) {
-const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-const url = `${BACKEND_URL}/api${cleanEndpoint}`;
+    export async function fetchWithAuth(endpoint, options = {}) {
+    const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    const url = `${BACKEND_URL}/api${cleanEndpoint}`;
 
-// Request headers & Bearer token logic ...
+    // Request headers & Bearer token logic ...
+
 }
+
+---
 
 ## 🎨 Styling with Tailwind CSS v4
 
 This project utilizes Tailwind CSS v4 via the official Vite plugin (@tailwindcss/vite).
 Tailwind is imported inside src/index.css:
+
 CSS
 
-@import "tailwindcss";
+    @import "tailwindcss";
 
 No additional postcss.config.js or deprecated @tailwind directives are required.
